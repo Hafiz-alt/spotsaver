@@ -63,6 +63,9 @@
       "eas": {
         "projectId": "6028e438-ea55-4c95-9aa4-f41f8fea8def"
       }
+    },
+    "experiments": {
+      "baseUrl": "/spotsaver"
     }
   }
 }

@@ -1,13 +1,3 @@
-# History Screenshot Placeholder
+# Screenshot guidance
 
-**Action Required:** Add a screenshot of the Parking History screen
-
-This should show:
-- List of past parking spots
-- Dates and times
-- Thumbnails of parking locations
-- Any parking notes
-
-Once you have this screenshot, save it as `history.png` in this folder.
-
-For now, the README will reference this file but it won't display until you add the actual screenshot.
+For new screenshots, use a test phone or emulator with synthetic coordinates, vehicle names/plate numbers, and parking notes. Do not include the device owner's home or regular parking locations, private identifiers, or personal photographs. Capture History and Saved Spot in the app and add the new images to the README only after checking their contents. Existing screenshots with personal test records should not be redistributed.

@@ -1,13 +1,10 @@
-import { Platform } from 'react-native';
+import * as Location from 'expo-location';
 import { requestLocationPermission, checkPermissionsStatus } from '../src/utils/permissions';
 
 // Mock dependencies explicitly to ensure control
-const mockRequestLocation = jest.fn();
-const mockGetLocation = jest.fn();
-
 jest.mock('expo-location', () => ({
-    requestForegroundPermissionsAsync: mockRequestLocation,
-    getForegroundPermissionsAsync: mockGetLocation,
+    requestForegroundPermissionsAsync: jest.fn(),
+    getForegroundPermissionsAsync: jest.fn(),
 }));
 
 jest.mock('expo-image-picker', () => ({
@@ -23,8 +20,8 @@ jest.mock('expo-notifications', () => ({
 describe('Permissions Utils', () => {
     beforeEach(() => {
         jest.clearAllMocks();
-        mockGetLocation.mockResolvedValue({ status: 'granted' });
-        mockRequestLocation.mockResolvedValue({ status: 'granted' });
+        (Location.getForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
+        (Location.requestForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
     });
 
     it('should result true if location granted', async () => {
@@ -33,9 +30,14 @@ describe('Permissions Utils', () => {
     });
 
     it('should result false if location denied', async () => {
-        mockRequestLocation.mockResolvedValue({ status: 'denied' });
+        (Location.requestForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'denied' });
         const result = await requestLocationPermission();
         expect(result).toBe(false);
+    });
+
+    it('should report denied location independently of camera and notifications', async () => {
+        (Location.getForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'denied' });
+        expect(await checkPermissionsStatus()).toEqual({ location: false, camera: true, notifications: true });
     });
 
     it('should check status correctly', async () => {

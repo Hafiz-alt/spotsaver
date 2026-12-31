@@ -6,9 +6,9 @@
 
 *Never forget where you parked again*
 
-[![Expo](https://img.shields.io/badge/Expo-SDK%2052-000020?style=for-the-badge&logo=expo&logoColor=white)](https://expo.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.3-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![React Native](https://img.shields.io/badge/React%20Native-0.76-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactnative.dev/)
+[![Expo](https://img.shields.io/badge/Expo-SDK%2054-000020?style=for-the-badge&logo=expo&logoColor=white)](https://expo.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![React Native](https://img.shields.io/badge/React%20Native-0.81-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactnative.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
 [📱 Download APK](https://expo.dev/artifacts/eas/gmqXyZeuFE7VSBcZr46o11.apk) • [🐛 Report Bug](https://github.com/Hafiz-alt/spotsaver/issues) • [✨ Request Feature](https://github.com/Hafiz-alt/spotsaver/issues)
@@ -47,30 +47,36 @@ We've all been there:
 ### 🤖 Smart Features
 - **Auto-Detect Parking** - Optional motion-based parking detection
 - **Distance Tracking** - Real-time distance to your parked car
-- **Offline First** - Works without internet connection
+- **Local-first storage** - Saved spot history and vehicle records stay on-device; GPS and external directions depend on device capabilities and map service availability
 
 ### 🔒 Privacy First
-- **100% Local Storage** - All data stays on your device
-- **No Analytics** - Zero tracking or data collection
+- **Local Storage** - Parking records stay on your device unless you explicitly open external directions
+- **No app-integrated analytics** - The app does not include an analytics service
 - **No Account Required** - No sign-up, no cloud sync
 
 ---
 
 ## 📱 Screenshots
 
+Existing device screenshots of the home and timer screens. The app's local web export can also be reviewed without an account; camera and sensor-dependent features need a compatible mobile device.
+
 <div align="center">
 
-| Home Screen | Save Spot | History |
-|:-----------:|:---------:|:-------:|
-| ![Home](./assets/home.png) | ![Save](./assets/save.png) | ![History](./assets/history.png) |
-
-| Vehicle Management | Parking Timer |
-|:------------------:|:-------------:|
-| ![Vehicles](./assets/vehicle.png) | ![Timer](./assets/timer.png) |
-
-*Replace placeholder .txt files with actual .png screenshots*
+| Home screen | Parking timer |
+|:-----------:|:-------------:|
+| <img src="./assets/home.png" alt="SpotSaver home screen" width="270" /> | <img src="./assets/timer.png" alt="Parking timer screen" width="270" /> |
 
 </div>
+
+The following are real screenshots from the locally exported web app, with synthetic parking notes, coordinates and vehicle records.
+
+| Parking history | Saved spot | Vehicles |
+|---|---|---|
+| <img src="./assets/history.png" alt="Parking history with synthetic records" width="250" /> | <img src="./assets/save.png" alt="Saved spot with synthetic coordinates" width="250" /> | <img src="./assets/vehicle.png" alt="Vehicle screen with fictional registration" width="250" /> |
+
+To reproduce the browser smoke test and these screenshots, run `npx expo export -p web`, install Python Playwright (`python -m pip install playwright`; `python -m playwright install chromium`), then run `python scripts/smoke_web.py`. Add `--capture` to save the synthetic screenshots. This script serves the local web export, seeds a fresh browser with test-only records and blocks external requests.
+
+For any new captures, avoid personal parking data.
 
 ---
 
@@ -78,7 +84,7 @@ We've all been there:
 
 ### Frontend
 - **React Native** - Cross-platform mobile framework
-- **Expo SDK 52** - Development platform and tooling
+- **Expo SDK 54** - Development platform and tooling
 - **TypeScript** - Type-safe development
 - **React Navigation** - Native navigation
 
@@ -91,7 +97,6 @@ We've all been there:
 
 ### Development
 - **Jest** - Unit testing
-- **ESLint** - Code linting
 - **TypeScript** - Static type checking
 
 ---
@@ -120,7 +125,7 @@ src/
 - **Storage Migrations** - Schema versioning for data integrity
 - **Error Boundaries** - Graceful error handling
 - **Performance Optimized** - Image compression, batched storage operations
-- **Offline First** - No network dependency
+- **Local-first** - No account or server required for storing records; external directions may need internet
 
 ---
 
@@ -130,11 +135,11 @@ SpotSaver is designed with **privacy as a priority**:
 
 | Permission | Purpose | When Used |
 |------------|---------|-----------|
-| 📍 **Location** | Save parking coordinates | Only when saving a spot |
+| 📍 **Location** | Save coordinates and calculate distance | When saving and while viewing distance information |
 | 📸 **Camera** | Attach photos to spots | Only when you take a photo |
 | 🔔 **Notifications** | Parking timer alerts | Only when timer is active |
 
-**All data is stored locally on your device.** No cloud sync, no analytics, no tracking.
+**Parking records are stored locally on your device.** If you open an external maps app, the destination coordinates are passed to that service.
 
 See [PRIVACY_POLICY.md](./PRIVACY_POLICY.md) for full details.
 
@@ -143,8 +148,8 @@ See [PRIVACY_POLICY.md](./PRIVACY_POLICY.md) for full details.
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js 18+ and npm/yarn
-- Expo CLI: `npm install -g expo-cli`
+- Node.js 20.19.4 or newer (Node 22/24 recommended) and npm
+- Expo CLI via `npx expo`
 - For Android: Android Studio or physical device
 - For iOS: Xcode (macOS only) or physical device
 
@@ -158,9 +163,7 @@ See [PRIVACY_POLICY.md](./PRIVACY_POLICY.md) for full details.
 
 2. **Install dependencies**
    ```bash
-   npm install
-   # or
-   yarn install
+   npm ci
    ```
 
 3. **Start the development server**
@@ -171,7 +174,7 @@ See [PRIVACY_POLICY.md](./PRIVACY_POLICY.md) for full details.
 4. **Run on device/emulator**
    - Press `a` for Android emulator
    - Press `i` for iOS simulator (macOS only)
-   - Scan QR code with Expo Go app on your phone
+   - Scan QR code with a compatible Expo Go app/dev build on your phone for native feature checks
 
 ### Building for Production
 
@@ -191,15 +194,20 @@ See [EAS Build documentation](https://docs.expo.dev/build/introduction/) for mor
 
 ## 🧪 Testing
 
-Run the test suite:
+From a clean checkout:
+
 ```bash
-npm test
+npm ci
+npm test -- --runInBand
+npx tsc --noEmit
+npx expo export -p web
 ```
 
-Run tests in watch mode:
-```bash
-npm test -- --watch
-```
+**Verified December 31, 2026:** Node v24.24.0, npm 11.21.3, Linux. All 8 Jest suites passed (20 tests); the TypeScript check and web export also completed successfully. The unit tests use dependency mocks and cover parking history, camera/compression fallback, permissions, notification scheduling, map links, auto-save and utilities. They do not measure device latency or replace testing real hardware. The local browser smoke check also passed: History → Saved Spot, verified synthetic coordinates and notes, and Vehicles showing a fictional registration.
+
+### Device smoke checks
+
+On a compatible development build, grant permissions, save a synthetic parking location and note, confirm it appears first in History, open the saved spot, and check the timer reminder. Add a fictional vehicle and verify it becomes active. Exercise a denied permission and ensure the app remains usable. Use an emulator or test phone and avoid real plate or location data in screenshots. Browser tests cannot prove native camera, motion sensor, GPS accuracy or notification delivery behavior.
 
 ---
 
@@ -211,7 +219,7 @@ npm test -- --watch
 - [x] Multi-vehicle support
 - [x] Parking timers with notifications
 - [x] Smart auto-detect parking
-- [x] Performance optimizations (~80% faster saves)
+- [x] Image compression (800px width and quality 0.5) and batched history writes
 
 ### 🚧 In Progress
 - [ ] Map view with saved spots

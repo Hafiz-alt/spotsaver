@@ -45,9 +45,21 @@ describe('Camera Service', () => {
         expect(uri).toBe('file://test-compressed.jpg');
         expect(ImageManipulator.manipulateAsync).toHaveBeenCalledWith(
             'file://test.jpg',
-            [{ resize: { width: 1200 } }],
-            { compress: 0.6, format: 'jpeg' }
+            [{ resize: { width: 800 } }],
+            { compress: 0.5, format: 'jpeg' }
         );
+    });
+
+    it('takePhoto preserves the original uri when compression fails', async () => {
+        (ImagePicker.requestCameraPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
+        (ImagePicker.launchCameraAsync as jest.Mock).mockResolvedValue({ canceled: false, assets: [{ uri: 'file://original.jpg' }] });
+        (ImageManipulator.manipulateAsync as jest.Mock).mockRejectedValue(new Error('compression failed'));
+        const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+        try {
+            expect(await takePhoto()).toBe('file://original.jpg');
+        } finally {
+            warn.mockRestore();
+        }
     });
 
     it('takePhoto returns null if canceled', async () => {
